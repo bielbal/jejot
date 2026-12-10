@@ -1,44 +1,49 @@
-import fs from 'fs/promises';
+import fs from "fs/promises";
 
 export const Project = {
-_a: 0,
-  name: 'Jejot',
-  language: 'jejot',
-  version: '>= 0.0.1',
-  input: './src/**/*.cs',
-  output: 'bin',
+  _stack: ["javascript", "node/fs", "node/json", "bun/watch"],
+  name: "Jejot",
+  language: "jejot",
+  version: ">= 0.0.1",
+  input: "./src/**/*.cs",
+  output: "bin",
   extensions: [
-    { extname: '.jj', language: 'jejot' },
-    { extname: '.cs', language: 'chsarp', native: false },
-    { extname: '.ts', language: 'typescript', native: false },
-    { extname: '.js', aliases: ['.mjs', '.cjs'], language: 'javascript', native: false },
-    { extname: '.html', aliases: ['.htm'], language: 'html', native: false },
-    { extname: '.css', language: 'css', native: false },
+    { extname: ".jj", language: "jejot" },
+    { extname: ".cs", language: "chsarp", native: false },
+    { extname: ".ts", language: "typescript", native: false },
+    {
+      extname: ".js",
+      aliases: [".mjs", ".cjs"],
+      language: "javascript",
+      native: false,
+    },
+    { extname: ".html", aliases: [".htm"], language: "html", native: false },
+    { extname: ".css", language: "css", native: false },
   ],
   packages: [
-    { name: 'jejot-interpreter', version: '0.0.1', path: './src/interpreter' },
-    { name: 'jejot-compiler', version: '0.0.1', path: './src/compiler' },
-    { name: 'jejot-typing', version: '0.0.1', path: './src/typing' },
-    { name: 'jejot', version: '0.0.1', path: './bin/jejot' }
+    { name: "jejot-interpreter", version: "0.0.1", path: "./src/interpreter" },
+    { name: "jejot-compiler", version: "0.0.1", path: "./src/compiler" },
+    { name: "jejot-typing", version: "0.0.1", path: "./src/typing" },
+    { name: "jejot", version: "0.0.1", path: "./bin/jejot" },
   ],
   modules: [
-    { name: 'json' },
-    { name: 'date' },
-    { name: 'http' },
-    { name: 'filesystem' },
-    { name: 'math' }
+    { name: "json" },
+    { name: "date" },
+    { name: "http" },
+    { name: "filesystem" },
+    { name: "math" },
   ],
-  author: 'bielbal'
+  author: "bielbal",
 };
 
 // 1. Gera a estrutura JSON espelhada com os tipos
 export function gerarEstruturaTipada(entrada, isRaiz = true) {
-  const dado = (isRaiz && typeof entrada === "string")
-    ? JSON.parse(entrada)
-    : entrada;
+  const dado =
+    isRaiz && typeof entrada === "string" ? JSON.parse(entrada) : entrada;
 
   if (dado === null) return "null";
-  if (Array.isArray(dado)) return dado.map(item => gerarEstruturaTipada(item, false));
+  if (Array.isArray(dado))
+    return dado.map((item) => gerarEstruturaTipada(item, false));
   if (dado instanceof Date) return "Date";
 
   if (typeof dado === "object") {
@@ -68,7 +73,8 @@ export function gerarTipagemTS(entrada, nomeInterface = "ProjectConfig") {
 
       // Se for um array de objetos, mescla as chaves para detectar campos opcionais (?)
       const saoTodosObjetos = valor.every(
-        item => item !== null && typeof item === "object" && !Array.isArray(item)
+        (item) =>
+          item !== null && typeof item === "object" && !Array.isArray(item),
       );
 
       if (saoTodosObjetos) {
@@ -97,7 +103,9 @@ export function gerarTipagemTS(entrada, nomeInterface = "ProjectConfig") {
       }
 
       // Array de tipos primitivos ou mistos
-      const tiposUnicos = [...new Set(valor.map(item => inferirTipoTS(item, nivel)))];
+      const tiposUnicos = [
+        ...new Set(valor.map((item) => inferirTipoTS(item, nivel))),
+      ];
       return tiposUnicos.length === 1
         ? `${tiposUnicos[0]}[]`
         : `(${tiposUnicos.join(" | ")})[]`;
@@ -105,7 +113,7 @@ export function gerarTipagemTS(entrada, nomeInterface = "ProjectConfig") {
 
     if (typeof valor === "object") {
       const linhas = Object.entries(valor).map(
-        ([k, v]) => `${pad}${k}: ${inferirTipoTS(v, nivel + 1)};`
+        ([k, v]) => `${pad}${k}: ${inferirTipoTS(v, nivel + 1)};`,
       );
       return `{\n${linhas.join("\n")}\n${padFechamento}}`;
     }
@@ -116,24 +124,106 @@ export function gerarTipagemTS(entrada, nomeInterface = "ProjectConfig") {
   return `export interface ${nomeInterface} ${inferirTipoTS(dado, 1)}\n`;
 }
 
+export function gerarJsonSchema(entrada, isRaiz = true) {
+  const dado =
+    isRaiz && typeof entrada === "string" ? JSON.parse(entrada) : entrada;
+
+  const construirNo = (valor) => {
+    if (valor === null) return { type: "null" };
+
+    if (Array.isArray(valor)) {
+      if (valor.length === 0) return { type: "array" };
+
+      const saoTodosObjetos = valor.every(
+        (item) =>
+          item !== null && typeof item === "object" && !Array.isArray(item),
+      );
+
+      if (saoTodosObjetos) {
+        const properties = {};
+        const contagem = {};
+
+        valor.forEach((obj) => {
+          for (const [chave, val] of Object.entries(obj)) {
+            contagem[chave] = (contagem[chave] || 0) + 1;
+            if (!properties[chave]) {
+              properties[chave] = construirNo(val);
+            }
+          }
+        });
+
+        const required = Object.entries(contagem)
+          .filter(([, qtd]) => qtd === valor.length)
+          .map(([chave]) => chave);
+
+        return {
+          type: "array",
+          items: {
+            type: "object",
+            properties,
+            ...(required.length > 0 ? { required } : {}),
+          },
+        };
+      }
+
+      return {
+        type: "array",
+        items: construirNo(valor[0]),
+      };
+    }
+
+    if (typeof valor === "object") {
+      const properties = {};
+      const required = [];
+
+      for (const [chave, val] of Object.entries(valor)) {
+        if (chave === "$schema") continue;
+        properties[chave] = construirNo(val);
+        required.push(chave);
+      }
+
+      return {
+        type: "object",
+        properties,
+        required,
+      };
+    }
+
+    const mapaTipos = {
+      string: "string",
+      number: "number",
+      boolean: "boolean",
+    };
+
+    return { type: mapaTipos[typeof valor] || "string" };
+  };
+
+  return {
+    $schema: "http://json-schema.org",
+    title: "JejotProject",
+    ...construirNo(dado),
+  };
+}
 export const ProjectJson = JSON.stringify(Project, null, 4);
 export const ProjectTyping = gerarEstruturaTipada(Project);
 export const ProjectTypingJson = JSON.stringify(ProjectTyping, null, 4);
 export const ProjectTypingTs = gerarTipagemTS(Project, "ProjectConfig");
+export const ProjectSchema = gerarJsonSchema(Project);
+export const ProjectSchemaJson = JSON.stringify(ProjectSchema, null, 4);
 
 try {
-  await fs.mkdir('./.project', { recursive: true });
+  await fs.mkdir("./.project", { recursive: true });
 
   await Promise.all([
-    fs.writeFile('./.project/project.json', ProjectJson, 'utf8'),
-    fs.writeFile('./.project/project.typing.json', ProjectTypingJson, 'utf8'),
-    fs.writeFile('./.project/project.d.ts', ProjectTypingTs, 'utf8')
+    fs.writeFile("./.project/project.json", ProjectJson, "utf8"),
+    fs.writeFile("./.project/project.typing.json", ProjectTypingJson, "utf8"),
+    fs.writeFile("./.project/project.d.ts", ProjectTypingTs, "utf8"),
+    fs.writeFile("./.project/project.schema.json", ProjectSchemaJson, "utf8"),
   ]);
 
   console.clear();
-  console.log('Arquivos gerados com sucesso em ./.jejot/:\n- project.json\n- project.typing.json\n- project.d.ts\n');
-  console.log(ProjectTypingTs);
+  console.log("Todos os 4 arquivos gerados com sucesso em ./.jejot/!");
 } catch (error) {
   console.clear();
-  console.error('Erro ao gerar os arquivos:\n', error);
+  console.error("Erro ao gerar os arquivos:\n", error);
 }

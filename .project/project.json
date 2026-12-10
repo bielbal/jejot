@@ -1,5 +1,10 @@
 {
-    "_a": 0,
+    "_stack": [
+        "javascript",
+        "node/fs",
+        "node/json",
+        "bun/watch"
+    ],
     "name": "Jejot",
     "language": "jejot",
     "version": ">= 0.0.1",

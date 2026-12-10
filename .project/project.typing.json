@@ -1,5 +1,10 @@
 {
-    "_a": "number",
+    "_stack": [
+        "string",
+        "string",
+        "string",
+        "string"
+    ],
     "name": "string",
     "language": "string",
     "version": "string",

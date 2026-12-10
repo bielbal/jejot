@@ -1,5 +1,5 @@
 export interface ProjectConfig {
-  _a: number;
+  _stack: string[];
   name: string;
   language: string;
   version: string;

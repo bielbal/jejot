@@ -1,0 +1,106 @@
+{
+    "$schema": "http://json-schema.org",
+    "title": "JejotProject",
+    "type": "object",
+    "properties": {
+        "_stack": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "name": {
+            "type": "string"
+        },
+        "language": {
+            "type": "string"
+        },
+        "version": {
+            "type": "string"
+        },
+        "input": {
+            "type": "string"
+        },
+        "output": {
+            "type": "string"
+        },
+        "extensions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "extname": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "native": {
+                        "type": "boolean"
+                    },
+                    "aliases": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "extname",
+                    "language"
+                ]
+            }
+        },
+        "packages": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "version",
+                    "path"
+                ]
+            }
+        },
+        "modules": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            }
+        },
+        "author": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "_stack",
+        "name",
+        "language",
+        "version",
+        "input",
+        "output",
+        "extensions",
+        "packages",
+        "modules",
+        "author"
+    ]
+}
