@@ -1,0 +1,6 @@
+struct ast {
+    fileName #string
+    expressions #array
+} 
+
+export &ast

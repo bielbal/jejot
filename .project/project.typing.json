@@ -1,0 +1,86 @@
+{
+    "_a": "number",
+    "name": "string",
+    "language": "string",
+    "version": "string",
+    "input": "string",
+    "output": "string",
+    "extensions": [
+        {
+            "extname": "string",
+            "language": "string"
+        },
+        {
+            "extname": "string",
+            "language": "string",
+            "native": "boolean"
+        },
+        {
+            "extname": "string",
+            "language": "string",
+            "native": "boolean"
+        },
+        {
+            "extname": "string",
+            "aliases": [
+                "string",
+                "string"
+            ],
+            "language": "string",
+            "native": "boolean"
+        },
+        {
+            "extname": "string",
+            "aliases": [
+                "string"
+            ],
+            "language": "string",
+            "native": "boolean"
+        },
+        {
+            "extname": "string",
+            "language": "string",
+            "native": "boolean"
+        }
+    ],
+    "packages": [
+        {
+            "name": "string",
+            "version": "string",
+            "path": "string"
+        },
+        {
+            "name": "string",
+            "version": "string",
+            "path": "string"
+        },
+        {
+            "name": "string",
+            "version": "string",
+            "path": "string"
+        },
+        {
+            "name": "string",
+            "version": "string",
+            "path": "string"
+        }
+    ],
+    "modules": [
+        {
+            "name": "string"
+        },
+        {
+            "name": "string"
+        },
+        {
+            "name": "string"
+        },
+        {
+            "name": "string"
+        },
+        {
+            "name": "string"
+        }
+    ],
+    "author": "string"
+}
