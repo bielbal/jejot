@@ -1,0 +1,17 @@
+// 5) Structs: agrupar dados com nome, como no esboço original da jejot.
+struct ast {
+    fileName string
+    expressions array
+}
+
+export &ast
+
+let programa = ast {
+    fileName: "main.jj",
+    expressions: ["print", "fib(10)"]
+}
+
+print("arquivo:", programa.fileName)
+for expr in programa.expressions {
+    print(" -", expr)
+}

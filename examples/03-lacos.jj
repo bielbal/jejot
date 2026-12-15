@@ -1,0 +1,14 @@
+// 3) Laços: do jeito simples e do jeito JavaScript.
+for fruta in ["maçã", "banana", "uva"] {
+    print(fruta)
+}
+
+for (let i = 0; i < 3; i++) {
+    print("i =", i)
+}
+
+let n = 0
+while n < 2 {
+    n++
+}
+print("n final:", n)

@@ -1,19 +1,19 @@
 {
   "name": "jejot",
-  "version": "1.0.0",
-  "description": "",
+  "version": "0.1.0",
+  "description": "Linguagem de programação jejot — interpretador em TypeScript, sem dependências",
   "homepage": "https://github.com/bielbal/jejot#readme",
-  "bugs": {
-    "url": "https://github.com/bielbal/jejot/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/bielbal/jejot.git"
-  },
+  "bugs": { "url": "https://github.com/bielbal/jejot/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/bielbal/jejot.git" },
+  "license": "MIT",
+  "author": "bielbal",
   "type": "module",
-  "main": "project.js",
+  "main": "src/index.ts",
+  "bin": { "jejot": "bin/jejot" },
+  "engines": { "node": ">=22.18" },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "fmt": "npx prettier **/*.{js,json,d.ts} --write"
+    "start": "node bin/jejot",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "example": "node bin/jejot examples/01-ola.jj"
   }
 }

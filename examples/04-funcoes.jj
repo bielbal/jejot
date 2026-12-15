@@ -1,0 +1,12 @@
+// 4) Funções: fn ou function, você escolhe.
+//    Não existe return: a última expressão é o retorno.
+function dobro(x) {
+    x * 2
+}
+
+fn saudacao(nome) {
+    `Oi, ${nome}!`
+}
+
+print(dobro(21))
+print(saudacao("Biel"))

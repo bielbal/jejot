@@ -1,0 +1,4 @@
+// 1) Olá! Sem tipos, igual JavaScript. É só escrever e rodar.
+let nome = "Biel"
+console.log(`Olá, ${nome}!`)
+print("Bem-vindo à jejot")

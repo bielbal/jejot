@@ -1,0 +1,28 @@
+// 7) Tipagem opcional: tipo direto depois do nome, só onde quiser segurança.
+//    Sem tipo continua válido em todo o resto do programa.
+let idade int = 20
+let altura float = 1.75
+let apelido ?string = None
+let notas array<int> = [10, 9, 8]
+
+fn soma(a int, b int) int {
+    a + b
+}
+
+fn mostrar(texto string) void {
+    print(texto)
+}
+
+mostrar(`soma: ${soma(2, 3)}`)
+print("idade:", idade, "altura:", altura)
+if apelido != None {
+    print("apelido:", apelido)
+} else {
+    print("sem apelido")
+}
+print("notas:", notas)
+
+// Conversão é sempre explícita:
+let texto = "42"
+let numero int = int(texto)
+print("convertido:", numero + 1, string(numero), bool(1))

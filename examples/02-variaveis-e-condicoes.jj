@@ -1,0 +1,14 @@
+// 2) Variáveis e condições — ainda sem nenhum tipo.
+let idade = 20
+const maioridade = 18
+
+if idade >= maioridade {
+    print("maior de idade")
+} else {
+    print("menor de idade")
+}
+
+let pontos = 10
+pontos += 5
+pontos++
+print("pontos:", pontos)
